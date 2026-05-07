@@ -6,20 +6,20 @@
     \sum_{i = m}^{n + 1} a_{i} &= \left(\sum_{i = m}^{n}a_{i}\right) + a_{n+1}.
 \end{align*}}
 
-\dfn{\i{Summation over finite sets}}{Let $X$ be a set with cardinality $n$ and $f: X \to \R$. Select a bijection $g:\{i \in \N : 1 \leq i \leq n\} \to X$. Then we define
+\dfn{Summation over finite sets}{Let $X$ be a set with cardinality $n$ and $f: X \to \R$. Select a bijection $g:\{i \in \N : 1 \leq i \leq n\} \to X$. Then we define
 \[
 \sum_{x \in X}f(x) = \sum_{i=m}^{n}f(g(i)).
 \]}
 
-\dfn{\i{Infinite series}}{An infinite series is an expression of the form $\sum_{i=m}^{\infty}a_{i}$. We define the sequence of a partial sum $s_{n} = \sum_{i=m}^{n}a_{i}$. The original series converges to the limit $L$ iff $\lim s_{n} = L$.}
+\dfn{Infinite series}{An infinite series is an expression of the form $\sum_{i=m}^{\infty}a_{i}$. We define the sequence of a partial sum $s_{n} = \sum_{i=m}^{n}a_{i}$. The original series converges to the limit $L$ iff $\lim s_{n} = L$.}
 
-\dfn{\i{Absolute convergence}}{A series $\sum_{n=0}^{\infty}a_{n}$ absolutely converges iff $\sum_{n=0}^{\infty}\abs{a_{n}}$ also converges. A series converges but does not converge absolutely is called conditionally convergent.}
+\dfn{Absolute convergence}{A series $\sum_{n=0}^{\infty}a_{n}$ absolutely converges iff $\sum_{n=0}^{\infty}\abs{a_{n}}$ also converges. A series converges but does not converge absolutely is called conditionally convergent.}
 
-\dfn{\i{Rearrangement of series}}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series. Another series $\sum_{n=1}^{\infty}b_{n}$ is the rearrangement of the original series iff there exists a function $f: \N \to \N$ such that $b_{f(n)} = a_{n}$ for all $n \in \N$. If a series converges absolutely, then its rearrangement also converges to the same limit.}
+\dfn{Rearrangement of series}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series. Another series $\sum_{n=1}^{\infty}b_{n}$ is the rearrangement of the original series iff there exists a function $f: \N \to \N$ such that $b_{f(n)} = a_{n}$ for all $n \in \N$. If a series converges absolutely, then its rearrangement also converges to the same limit.}
 
 \subsection{Series Algebra and Standard Examples}
 
-\prop{\i{Basic properties of finite series}}{Let $m \leq n$ be integers.
+\prop{Basic properties of finite series}{Let $m \leq n$ be integers.
 \begin{itemize}
     \item Let $p$ be an integer such that $m \leq n < p$.
     \[
@@ -48,7 +48,7 @@
 \end{itemize}}
 
 \exampleaside{Geometric and $p$-series are the comparison targets you reach for before trying a heavier test.}
-\entry{\i{Special series}}{Below are some special series.
+\entry{Special series}{Below are some special series.
 \begin{itemize}
     \item Geometric series
     \[
@@ -71,42 +71,42 @@
 \subsection{Convergence Tests}
 
 \proofsketch{Use the Cauchy criterion on $\sum |a_n|$, then bound tails of $\sum a_n$ by tails of $\sum |a_n|$.}
-\prop{\i{Absolute convergence test}}{If a series $\sum_{n=0}^{\infty}a_{n}$ converges absolutely, then it also converges conditionally. Moreover, we have the triangle inequality
+\prop{Absolute convergence test}{If a series $\sum_{n=0}^{\infty}a_{n}$ converges absolutely, then it also converges conditionally. Moreover, we have the triangle inequality
 \[
 \abs{\sum_{n=0}^{\infty}a_{n}} \leq \sum_{n=0}^{\infty}\abs{a_{n}}.
 \]}
 
-\prop{\i{Alternating series test}}{If $(a_{n})$ is positive and non-increasing, then $\sum_{n=1}^{\infty}(-1)^{n+1}a_{n}$ converges.}
+\prop{Alternating series test}{If $(a_{n})$ is positive and non-increasing, then $\sum_{n=1}^{\infty}(-1)^{n+1}a_{n}$ converges.}
 
-\prop{\i{Cauchy condensation test}}{Suppose $a_{n}$ is positive and decreasing. Then
+\prop{Cauchy condensation test}{Suppose $a_{n}$ is positive and decreasing. Then
 \[
 \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \sum_{n=0}^{\infty}2^{n}a_{2^{n}} \textrm{ converges}.
 \]}
 
-\prop{\i{Cauchy Criterion for series}}{A series converges iff
+\prop{Cauchy Criterion for series}{A series converges iff
 \[
 \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \forall \epsilon > 0, \exists N \geq m \st \abs{\sum_{n=p}^{q}a_{n}} < \epsilon, \forall p,q > N.
 \]}
 
-\prop{\i{Comparison test for series}}{Let $(a_{n})$ and $(b_{n})$ be sequences such that $0 \leq a_{n} \leq b_{n}$. Then we have
+\prop{Comparison test for series}{Let $(a_{n})$ and $(b_{n})$ be sequences such that $0 \leq a_{n} \leq b_{n}$. Then we have
 \begin{itemize}
     \item $\sum_{n=1}^{\infty}b_{n}$ converges $\implies \sum_{n=1}^{\infty}a_{n}$ converges.
     \item $\sum_{n=1}^{\infty}a_{n}$ diverges $\implies \sum_{n=1}^{\infty}b_{n}$ diverges.
 \end{itemize}}
 
-\prop{\i{Integral test}}{Suppose $f$ is a monotonically decreasing function over the interval $[N,\infty)$. Then
+\prop{Integral test}{Suppose $f$ is a monotonically decreasing function over the interval $[N,\infty)$. Then
 \[
 \sum_{n=N}^{\infty}f(n) \textrm{ converges} \iff \int^{\infty}_{N}\! f(x) \, dx \textrm{ converges}. \footnote{Note that we have not yet defined what an integral is.}
 \]}
 
-\prop{\i{Ratio test}}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series of nonzero numbers. Then we have
+\prop{Ratio test}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series of nonzero numbers. Then we have
 \begin{itemize}
     \item $\limsup \abs{\frac{a_{n+1}}{a_{n}}} < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely.
     \item $\liminf \abs{\frac{a_{n+1}}{a_{n}}} > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges.
     \item $L = 1 \implies$ the test is inconclusive.
 \end{itemize}}
 
-\prop{\i{Root test}}{Let $L = \limsup_{n \to \infty}\abs{a_{n}}^{1/n}$. Then we have
+\prop{Root test}{Let $L = \limsup_{n \to \infty}\abs{a_{n}}^{1/n}$. Then we have
 \begin{itemize}
     \item $L < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely.
     \item $L > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges.
@@ -114,7 +114,7 @@
 \end{itemize}}
 
 \aside{This proves divergence only. If $a_n\to0$, the series may still diverge.}
-\prop{\i{Zero test}}{Every convergent series has terms tending to zero:
+\prop{Zero test}{Every convergent series has terms tending to zero:
 \[
 \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \implies \lim a_{n} = 0.
 \]}

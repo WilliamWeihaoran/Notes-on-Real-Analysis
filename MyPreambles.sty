@@ -137,6 +137,7 @@
 }
 \NewDocumentCommand{\raentry}{m m +m}{%
     \par\addvspace{0.52em}%
+    \index{#2}%
     \noindent\ra@placemargin{\bfseries\boldmath\color{#1}#2}\par\nobreak
     \vspace{-0.1em}%
     \begin{list}{}{\leftmargin=1.2em\rightmargin=0pt\topsep=0pt\parsep=0pt\partopsep=0pt}
@@ -145,6 +146,7 @@
 }
 \NewDocumentCommand{\ratheorem}{m +m}{%
     \par\addvspace{0.72em}%
+    \index{#1}%
     \noindent\ra@placemargin
     \begin{tcolorbox}[
         enhanced,

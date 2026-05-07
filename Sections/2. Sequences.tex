@@ -1,8 +1,8 @@
 \subsection{Limits and Algebra}
 
-\dfn{\i{Sequence}}{A sequence $(a_{n})_{n=m}^{\infty}$ of real numbers is a function whose domain is $\N$.}
+\dfn{Sequence}{A sequence $(a_{n})_{n=m}^{\infty}$ of real numbers is a function whose domain is $\N$.}
 
-\dfn{\i{Limit of sequence}}{A sequence $(a_{n})_{n=m}^{\infty}$ converges to $a \in \R$ iff
+\dfn{Limit of sequence}{A sequence $(a_{n})_{n=m}^{\infty}$ converges to $a \in \R$ iff
 \[
 \forall \epsilon > 0, \exists N \in \N, \st n > N \implies \abs{a_{n}-a}<\epsilon.
 \]
@@ -12,11 +12,11 @@ We say that the number $a$ is the limit of the sequence and write
 \]
 A sequence diverges if it does not converge.}
 
-\dfn{\i{Bounded sequence}}{A sequence is bounded iff $\exists M > 0 \st \abs{x_{n}}\leq M, \forall n \in \N$.}
+\dfn{Bounded sequence}{A sequence is bounded iff $\exists M > 0 \st \abs{x_{n}}\leq M, \forall n \in \N$.}
 
-\prop{\i{Convergent $\implies$ bounded}}{Every convergent sequence is bounded.}
+\prop{Convergent $\implies$ bounded}{Every convergent sequence is bounded.}
 
-\thm{\i{Algebraic Limit Theorem}}{Let $\lim a_{n} =a$ and $\lim b_{n} = b$.
+\thm{Algebraic Limit Theorem}{Let $\lim a_{n} =a$ and $\lim b_{n} = b$.
 \begin{itemize}
     \item $\lim ca_{n} = ca$.
     \item $\lim a_{n} + b_{n} = a + b$.
@@ -24,7 +24,7 @@ A sequence diverges if it does not converge.}
     \item $\lim a_{n}/b_{n} = a/b, b \neq 0$.
 \end{itemize}}
 
-\entry{\i{Basic limits}}{Here are some limits involving some $x \in \R$.
+\entry{Basic limits}{Here are some limits involving some $x \in \R$.
 \begin{itemize}
     \item $\lim c = c, \forall c \in \R$.
     \item $\lim x^{n} = 0$ when $\abs{x} < 1$ but diverges otherwise.
@@ -33,11 +33,11 @@ A sequence diverges if it does not converge.}
 
 \subsection{Order, Comparison, and Extremal Limits}
 
-\dfn{\i{Monotonic sequence}}{A sequence $a_{n}$ is increasing iff $a_{n} < a_{n+1}$. It is decreasing iff $a_{n} > a_{n+1}$. A sequence is monotonic iff it either increases or decreases.}
+\dfn{Monotonic sequence}{A sequence $a_{n}$ is increasing iff $a_{n} < a_{n+1}$. It is decreasing iff $a_{n} > a_{n+1}$. A sequence is monotonic iff it either increases or decreases.}
 
-\thm{\i{Monotone Convergent Theorem (MCT)}}{Monotonic bounded sequences converge.}
+\thm{Monotone Convergent Theorem (MCT)}{Monotonic bounded sequences converge.}
 
-\dfn{\i{$\limsup$ and $\liminf$}}{The limit superior of a sequence $(a_{n})_{n=m}^{\infty}$ is
+\dfn{$\limsup$ and $\liminf$}{The limit superior of a sequence $(a_{n})_{n=m}^{\infty}$ is
 \[
 \limsup a_{n} = \lim_{N \to \infty} \sup\{a_{n}:n>N\} = \inf \{\sup \{a_{l} : l \geq n\} : n \geq m\}.
 \]
@@ -46,40 +46,40 @@ Similarly, the limit inferior of a sequence is
 \liminf a_{n} = \lim_{N \to \infty} \inf \{a_{n} : n > N\} = \sup \{\inf \{ a_{l} : l \geq n \} : n \geq m\}.
 \]}
 
-\prop{\i{Comparison for $\limsup$'s and $\liminf$'s}}{Let $(a_{n})_{n=m}^{\infty}$ and $(b_{n})_{n=m}^{\infty}$ be sequences such that $a_{i} \leq b_{i}$.
+\prop{Comparison for $\limsup$'s and $\liminf$'s}{Let $(a_{n})_{n=m}^{\infty}$ and $(b_{n})_{n=m}^{\infty}$ be sequences such that $a_{i} \leq b_{i}$.
 \begin{align*}
     \sup (a_{n})_{n=m}^{\infty} &\leq \sup (b_{n})_{n=m}^{\infty} & \inf (a_{n})_{n=m}^{\infty} &\leq \inf (b_{n})_{n=m}^{\infty} \\
     \limsup (a_{n})_{n=m}^{\infty} &\leq \limsup (b_{n})_{n=m}^{\infty} & \liminf (a_{n})_{n=m}^{\infty} &\leq \liminf (b_{n})_{n=m}^{\infty}
 \end{align*}}
 
-\thm{\i{Squeeze test for sequences}}{Let $(a_{n})_{n=m}^{\infty}$, $(b_{n})_{n=m}^{\infty}$, and $(c_{n})_{n=m}^{\infty}$ be sequences such that $a_{n} \leq b_{n} \leq c_{n}$. Suppose $\lim a_{n} = \lim c_{n} = L$. Then $\lim b_{n} = L$.}
+\thm{Squeeze test for sequences}{Let $(a_{n})_{n=m}^{\infty}$, $(b_{n})_{n=m}^{\infty}$, and $(c_{n})_{n=m}^{\infty}$ be sequences such that $a_{n} \leq b_{n} \leq c_{n}$. Suppose $\lim a_{n} = \lim c_{n} = L$. Then $\lim b_{n} = L$.}
 
-\prop{\i{Zero test for sequences}}{$\lim a_{n} = 0$ iff $\lim \abs{a_{n}} = 0$.}
+\prop{Zero test for sequences}{$\lim a_{n} = 0$ iff $\lim \abs{a_{n}} = 0$.}
 
 \subsection{Cauchy Behavior and Subsequences}
 
-\dfn{\i{Cauchy sequence}}{A sequence $(a_{n})_{n=m}^{\infty}$ is Cauchy iff
+\dfn{Cauchy sequence}{A sequence $(a_{n})_{n=m}^{\infty}$ is Cauchy iff
 \[
 \forall \epsilon > 0, \exists N \in \N \st p, q > N \implies \abs{a_{p} - a_{q}} < \epsilon.
 \]}
 
 \proofsketch{Convergent implies Cauchy by the triangle inequality. Cauchy implies bounded, then BWT gives a convergent subsequence; use Cauchy to pull the whole sequence to that limit.}
-\thm{\i{Cauchy Criterion for sequences (CC)}}{A sequence is Cauchy iff it converges.}
+\thm{Cauchy Criterion for sequences (CC)}{A sequence is Cauchy iff it converges.}
 
-\dfn{\i{Subsequence}}{A subsequence of a sequence $(a_{n})_{n=m}^{\infty}$ is the sequence $(a_{{n}_{k}})_{k=m}^{\infty}$ where $n_{i}<n_{i+1}$. In other words, if $(b_{n})_{n=l}^{\infty}$ is a subsequence of $(a_{n})_{n=m}^{\infty}$ where $l\geq m$, then there exists a strictly increasing function $f:\N \to \N$ such that
+\dfn{Subsequence}{A subsequence of a sequence $(a_{n})_{n=m}^{\infty}$ is the sequence $(a_{{n}_{k}})_{k=m}^{\infty}$ where $n_{i}<n_{i+1}$. In other words, if $(b_{n})_{n=l}^{\infty}$ is a subsequence of $(a_{n})_{n=m}^{\infty}$ where $l\geq m$, then there exists a strictly increasing function $f:\N \to \N$ such that
 \[
 b_{n} = a_{f(n)}, \forall n \in \N.
 \]
 Note that the notion of subsequence is transitive.}
 
-\prop{\i{Convergence of subsequence}}{A sequence converges to a number $L$ iff every one of its subsequences converge to the same number. If a sequence converges, then all its subsequences converge to the same number.}
+\prop{Convergence of subsequence}{A sequence converges to a number $L$ iff every one of its subsequences converge to the same number. If a sequence converges, then all its subsequences converge to the same number.}
 
-\lemma{\i{Monotonic subsequence}}{Every sequence has a monotonic subsequence.}
+\lemma{Monotonic subsequence}{Every sequence has a monotonic subsequence.}
 
 \proofsketch{Repeatedly bisect a bounded interval and keep the half containing infinitely many terms. The chosen nested intervals trap a subsequence.}
-\thm{\i{Bolzano-Weierstrass Theorem (BWT)}}{Every bounded sequence contains a convergent subsequence.}
+\thm{Bolzano-Weierstrass Theorem (BWT)}{Every bounded sequence contains a convergent subsequence.}
 
-\dfn{\i{Subsequential limit}}{The subsequential limit of a sequence is a limit of its subsequence. The set of all subsequential limits is usually denoted by $S$. Let $(a_{n})_{n=m}^{\infty} \subset \R$ be any sequence.
+\dfn{Subsequential limit}{The subsequential limit of a sequence is a limit of its subsequence. The set of all subsequential limits is usually denoted by $S$. Let $(a_{n})_{n=m}^{\infty} \subset \R$ be any sequence.
 \begin{itemize}
     \item $S \neq \emptyset$.
     \item $\sup S = \limsup a_{n}$, and $\inf S = \liminf a_{n}$.

@@ -1,6 +1,6 @@
 \subsection{Number Systems and Order}
 
-\dfn{\i{Natural numbers}}{The set of natural numbers $\N$ follows the principles below.
+\dfn{Natural numbers}{The set of natural numbers $\N$ follows the principles below.
 \begin{itemize}
     \item $0 \in \N$.
     \item $n \in \N \implies S(n) \in \N$.
@@ -9,46 +9,46 @@
     \item $\forall P(n), P(0) \land \left( P(n) \implies P(S(n)) \right) \implies P(n)$
 \end{itemize}}
 
-\dfn{\i{Upper bound}}{$b \in \R$ is an upper bound of $A \subset \R$ iff $\forall a \in A, a \leq b$.}
+\dfn{Upper bound}{$b \in \R$ is an upper bound of $A \subset \R$ iff $\forall a \in A, a \leq b$.}
 
-\dfn{\i{Least upper bound}}{$s \in \R$ is the least upper bound (supremum) of $A \subset \R$ iff $s \leq b$ for all upper bounds $b$. Write $s = \sup A$ for least upper bounds and $t = \inf A$ for greatest lower bounds (infimum).}
+\dfn{Least upper bound}{$s \in \R$ is the least upper bound (supremum) of $A \subset \R$ iff $s \leq b$ for all upper bounds $b$. Write $s = \sup A$ for least upper bounds and $t = \inf A$ for greatest lower bounds (infimum).}
 
-\dfn{\i{Max/min}}{$s = \max A$ iff $s = \sup A \land s \in A$. Similarly, $t = \min A$ iff $t = \inf A \land t \in A$.}
+\dfn{Max/min}{$s = \max A$ iff $s = \sup A \land s \in A$. Similarly, $t = \min A$ iff $t = \inf A \land t \in A$.}
 
 \subsection{Completeness and Approximation}
 
-\thm{\i{Well-ordering principle}}{Every nonempty subset of natural numbers has a least element. Note that this principle is logically equivalent to the principle of mathematical induction.}
+\thm{Well-ordering principle}{Every nonempty subset of natural numbers has a least element. Note that this principle is logically equivalent to the principle of mathematical induction.}
 
-\entry{\i{Axiom of Completeness (AoC)}}{Every nonempty set of real numbers that is bounded above has a least upper bound.}
+\entry{Axiom of Completeness (AoC)}{Every nonempty set of real numbers that is bounded above has a least upper bound.}
 
-\thm{\i{Triangle inequality}}{$\abs{a + b} \leq \abs{a} + \abs{b}$.}
+\thm{Triangle inequality}{$\abs{a + b} \leq \abs{a} + \abs{b}$.}
 
 \proofsketch{Take $x=\sup\{a_n:n\in\N\}$ and show $a_n\leq x\leq b_n$ for every $n$.}
-\thm{\i{Nested Interval Property (NIP)}}{Let $I_{n} = [a_{n},b_{n}] \subset \R$ be intervals such that $I_{n} \supset I_{n+1}$. Then the intersection of all $I_{n}$'s is nonempty. That is, $\cap_{n=1}^{\infty}I_{n} \neq \emptyset$.}
+\thm{Nested Interval Property (NIP)}{Let $I_{n} = [a_{n},b_{n}] \subset \R$ be intervals such that $I_{n} \supset I_{n+1}$. Then the intersection of all $I_{n}$'s is nonempty. That is, $\cap_{n=1}^{\infty}I_{n} \neq \emptyset$.}
 
-\thm{\i{Archimedean Property}}{Two useful forms are:
+\thm{Archimedean Property}{Two useful forms are:
 \begin{itemize}
     \item $\forall x \in \R, \exists n \in \N, \st n > x$.
     \item $\forall y > 0, \exists n \in \N \st 1/n < y$.
 \end{itemize}}
 
-\thm{\i{Density of $\Q$ in $\R$}}{$\forall a < b \in R, \exists c \in \Q \st a < c < b$.}
+\thm{Density of $\Q$ in $\R$}{$\forall a < b \in R, \exists c \in \Q \st a < c < b$.}
 
 \subsection{Sets, Maps, and Cardinality}
 
-\dfn{\i{Injection}}{A function $f: X \to Y$ is an injection iff $\forall x_{1}, x_{2} \in X, x_{1} \neq x_{2} \implies f(x_{1}) \neq f(x_{2})$.}
+\dfn{Injection}{A function $f: X \to Y$ is an injection iff $\forall x_{1}, x_{2} \in X, x_{1} \neq x_{2} \implies f(x_{1}) \neq f(x_{2})$.}
 
-\dfn{\i{Surjection}}{A function $f: X \to Y$ is an surjection iff $\forall y \in Y, \exists x \in X \st f(x) = y$.}
+\dfn{Surjection}{A function $f: X \to Y$ is an surjection iff $\forall y \in Y, \exists x \in X \st f(x) = y$.}
 
-\dfn{\i{Bijection}}{A function is a bijection iff it is an injection \textit{and} a surjection.}
+\dfn{Bijection}{A function is a bijection iff it is an injection \textit{and} a surjection.}
 
-\dfn{\i{Composition of functions}}{Let $f:A \to \R$ and $g:B \to \R$. The composition of $f$ and $g$ exists if $f(A) \subset B$ and is denoted by $g \circ f$.}
+\dfn{Composition of functions}{Let $f:A \to \R$ and $g:B \to \R$. The composition of $f$ and $g$ exists if $f(A) \subset B$ and is denoted by $g \circ f$.}
 
-\prop{\i{De Morgan's Laws}}{Let $\{E_{\lambda}:\lambda \in \Lambda\}$ be a family of sets. We have
+\prop{De Morgan's Laws}{Let $\{E_{\lambda}:\lambda \in \Lambda\}$ be a family of sets. We have
 \[
 \left( \bigcup_{\lambda \in \Lambda} E_{\lambda} \right)\complement = \bigcap _{\lambda \in \Lambda} E_{\lambda}\complement \thickspace \textrm{ and } \thickspace \left(\bigcap_{\lambda \in \Lambda} E_{\lambda} \right)\complement = \bigcup_{\lambda \in \Lambda} E_{\lambda}\complement.
 \]}
 
-\dfn{\i{Cardinality}}{Two sets $X$ and $Y$ have the same cardinality iff there exists a bijection $f: X \to Y$. We denote the cardinality of a set $X$ by $\abs{X}$.}
+\dfn{Cardinality}{Two sets $X$ and $Y$ have the same cardinality iff there exists a bijection $f: X \to Y$. We denote the cardinality of a set $X$ by $\abs{X}$.}
 
-\dfn{\i{Countability}}{A set $X$ is countable iff there exists a bijection between $X$ and the natural numbers $\N$. Note that $\Z$ and $\Q$ are both countable, while $\R$ is not.}
+\dfn{Countability}{A set $X$ is countable iff there exists a bijection between $X$ and the natural numbers $\N$. Note that $\Z$ and $\Q$ are both countable, while $\R$ is not.}

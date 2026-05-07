@@ -1,24 +1,24 @@
 \subsection{Neighborhoods and Open Sets}
 
-\dfn{\i{$\epsilon$-neighborhood}}{The $\epsilon$-neighborhood $N_{\epsilon}(a) \subset \R$ is the set
+\dfn{$\epsilon$-neighborhood}{The $\epsilon$-neighborhood $N_{\epsilon}(a) \subset \R$ is the set
 \[
 N_{\epsilon}(a) = \{x \in \R : \abs{x-a}<\epsilon\}.
 \]}
 
-\dfn{\i{Deleted neighborhood}}{A deleted neighborhood $\mathring{N}_{\epsilon}(a) \subset \R$ is the set
+\dfn{Deleted neighborhood}{A deleted neighborhood $\mathring{N}_{\epsilon}(a) \subset \R$ is the set
 \[
 \mathring{N}_{\epsilon}(a) = \{x \in \R : 0 < \abs{x-a}<\epsilon\}.
 \]
 That is, it is the normal neighborhood with the deleted center.}
 
-\dfn{\i{Interior}}{The interior $\interior{O}$ of a set $O \in \R$ is the set
+\dfn{Interior}{The interior $\interior{O}$ of a set $O \in \R$ is the set
 \[
 \interior{O} = \{x \in O : \exists \epsilon > 0, N_{\epsilon}(x) \subset O\}.
 \]}
 
-\dfn{\i{Open set}}{A set $O \subset \R$ is open iff $O = \interior{O}$.}
+\dfn{Open set}{A set $O \subset \R$ is open iff $O = \interior{O}$.}
 
-\prop{\i{Open union and intersection}}{Let $O \subset \R$ be open.
+\prop{Open union and intersection}{Let $O \subset \R$ be open.
 \begin{itemize}
     \item Arbitrary union: $\bigcup_{\alpha}O_{\alpha}$ is open.
     \item Finite intersection: $\bigcap_{i=1}^{n}O_{i}$ is open.
@@ -28,32 +28,32 @@ That is, it is the normal neighborhood with the deleted center.}
 \subsection{Limit Points and Closure}
 
 \exampleaside{$0$ is a limit point of $\{1/n:n\in\N\}$ even though $0$ is not in the set.}
-\dfn{\i{Limit point}}{A limit point $x$ of a set $F \subset \R$ iff
+\dfn{Limit point}{A limit point $x$ of a set $F \subset \R$ iff
 \[
 \forall \epsilon > 0, \mathring{N}_{\epsilon}(x) \cap F \neq \emptyset.
 \]}
 
-\prop{\i{Limit points and sequences}}{A point $x$ is a limit point of a set $F$ iff $\lim a_{n} = x$ for some sequence $(a_{n}) \subset F$ such that $a_{n} \neq x$ for all $n$.}
+\prop{Limit points and sequences}{A point $x$ is a limit point of a set $F$ iff $\lim a_{n} = x$ for some sequence $(a_{n}) \subset F$ such that $a_{n} \neq x$ for all $n$.}
 
-\dfn{\i{Derived set}}{The derived set $F'$ of a set $F$ is the set of all its limit points.}
+\dfn{Derived set}{The derived set $F'$ of a set $F$ is the set of all its limit points.}
 
-\dfn{\i{Adherent point}}{An adherent point $x$ of a set $F \subset \R$ iff
+\dfn{Adherent point}{An adherent point $x$ of a set $F \subset \R$ iff
 \[
 \forall \epsilon > 0, N_{\epsilon}(x) \cap F \neq \emptyset.
 \]
 Note that an adherent point of $A$ is either a limit point of $A$ or an element of $A$ (or both). An adherent point which is not a limit point is an isolated point.}
 
-\dfn{\i{Closure}}{The closure $\bar{F}$ of a set $F$ is the set of all the adherent points of $F$. Note that $F' \subset \bar{F}$.}
+\dfn{Closure}{The closure $\bar{F}$ of a set $F$ is the set of all the adherent points of $F$. Note that $F' \subset \bar{F}$.}
 
-\dfn{\i{Closed sets}}{A set $F \subset \R$ is closed iff $\bar{F} \subset F$. Notice it is always true that $F \subset \bar{F}$ because for all $x_{1} \in X$, no matter how small $\epsilon$ is, the neighborhood $N_{\epsilon}(x_{1})$ always has at least one element in $X$, namely $x_{1}$. Hence, $F$ is closed iff $F = \bar{F}$.}
+\dfn{Closed sets}{A set $F \subset \R$ is closed iff $\bar{F} \subset F$. Notice it is always true that $F \subset \bar{F}$ because for all $x_{1} \in X$, no matter how small $\epsilon$ is, the neighborhood $N_{\epsilon}(x_{1})$ always has at least one element in $X$, namely $x_{1}$. Hence, $F$ is closed iff $F = \bar{F}$.}
 
-\prop{\i{Cauchy sequences in closed sets}}{A set $F$ is closed iff every Cauchy sequence in $F$ also converge to some limit in $F$.}
+\prop{Cauchy sequences in closed sets}{A set $F$ is closed iff every Cauchy sequence in $F$ also converge to some limit in $F$.}
 
-\prop{\i{Closure and closed sets}}{The set $\bar{A}$ is the smallest closed set containing $A$.}
+\prop{Closure and closed sets}{The set $\bar{A}$ is the smallest closed set containing $A$.}
 
-\prop{\i{Complements of closed and open sets}}{A set $O$ is open iff $O\complement$ is closed. Similarly, a set $F$ is closed iff $F\complement$ is open.}
+\prop{Complements of closed and open sets}{A set $O$ is open iff $O\complement$ is closed. Similarly, a set $F$ is closed iff $F\complement$ is open.}
 
-\prop{\i{Closed union and intersection}}{Let $F \subset \R$ be closed.
+\prop{Closed union and intersection}{Let $F \subset \R$ be closed.
 \begin{itemize}
     \item Finite union: $\bigcup_{i=1}^{n}F_{i}$ is closed.
     \item Arbitrary intersection: $\bigcap_{\alpha}F_{\alpha}$ is closed.
@@ -62,12 +62,12 @@ Note that an adherent point of $A$ is either a limit point of $A$ or an element 
 
 \subsection{Compactness and Covers}
 
-\dfn{\i{Compact set}}{A set $K \subset \R$ is compact iff every sequence in $K$ has a subsequence that converges to a limit in $K$.}
+\dfn{Compact set}{A set $K \subset \R$ is compact iff every sequence in $K$ has a subsequence that converges to a limit in $K$.}
 
 \proofsketch{Compact gives boundedness and closedness by sequence arguments. Closed and bounded gives BWT, and closedness keeps the subsequential limit inside.}
-\thm{\i{Characterization of Compactness in $\R$}}{A set $K \in \R$ is compact iff it is closed and bounded.}
+\thm{Characterization of Compactness in $\R$}{A set $K \in \R$ is compact iff it is closed and bounded.}
 
-\thm{\i{Nested Compact Set Property}}{If
+\thm{Nested Compact Set Property}{If
 \[
 K_{1} \supset K_{2} \supset K_{3} \supset \cdots
 \]
@@ -76,17 +76,17 @@ is a nested sequence of nonempty compact sets, then the intersection
 \bigcap_{n=1}^{\infty}K_{n} \neq \emptyset.
 \]}
 
-\dfn{\i{Open cover}}{An open cover for a set $A \subset \R$ is a collection of open sets $O = \{O_{\lambda}: \lambda \in \Lambda\}$ such that $A$ is contained in its union. That is,
+\dfn{Open cover}{An open cover for a set $A \subset \R$ is a collection of open sets $O = \{O_{\lambda}: \lambda \in \Lambda\}$ such that $A$ is contained in its union. That is,
 \[
 A \subset \bigcup_{\lambda \in \Lambda}O_{\lambda}.
 \]}
 
-\dfn{\i{Finite subcover}}{A finite subcover of the original open cover is a subcollection of open sets $O' = \{O_{i}: 1 \leq i \leq n\}$ such that
+\dfn{Finite subcover}{A finite subcover of the original open cover is a subcollection of open sets $O' = \{O_{i}: 1 \leq i \leq n\}$ such that
 \[
 A \subset \bigcup_{i = 1}^{n}O_{i} \subset \bigcup_{\lambda \in \Lambda}O_{\lambda}.
 \]}
 
-\thm{\i{Heine-Borel Theorem}}{The following statements are equivalent for any set $K \subset \R$.
+\thm{Heine-Borel Theorem}{The following statements are equivalent for any set $K \subset \R$.
 \begin{itemize}
     \item $K$ is compact.
     \item $K$ is closed and bounded.
