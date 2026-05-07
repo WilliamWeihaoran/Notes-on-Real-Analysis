@@ -3,7 +3,19 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc} %idk, and idc
-\usepackage[margin=1in]{geometry} 
+\usepackage{mathpazo}
+\usepackage[
+    vmargin=1in,
+    left=0.75in,
+    textwidth=5.15in,
+    marginparsep=0.22in,
+    marginparwidth=1.55in
+]{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{marginnote}
+\usepackage[most]{tcolorbox}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \usepackage{mathtools}
@@ -53,86 +65,130 @@
 \usepackage[bookmarks=true]{hyperref} 
 \usepackage{bookmark} %bookmark and content in pdf
 
+\definecolor{RAInk}{HTML}{222222}
+\definecolor{RABlue}{HTML}{2F5D7C}
+\definecolor{RASubsection}{HTML}{27323A}
+\definecolor{RAMutedBlue}{HTML}{5F7F95}
+\definecolor{RARule}{HTML}{D8DEE6}
+\definecolor{RAEntry}{HTML}{5E7890}
+\definecolor{RADef}{HTML}{1F6FB2}
+\definecolor{RATheorem}{HTML}{9A334D}
+\definecolor{RAProp}{HTML}{B86627}
+\definecolor{RACoro}{HTML}{6B5A9A}
+\definecolor{RALemma}{HTML}{3D7652}
+\definecolor{RAThmFill}{HTML}{FFF7F8}
+\definecolor{RAMarginFill}{HTML}{F6F8FA}
+\definecolor{RAMarginRule}{HTML}{C8D3DC}
 
+\hypersetup{
+    colorlinks=true,
+    linkcolor=RABlue,
+    urlcolor=RABlue,
+    citecolor=RABlue
+}
 
-\newcounter{mypoint}
+\linespread{1.04}
+\emergencystretch=1em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
 
-\newenvironment{definition}[1][\!\!]{%      define a custom environment
-   \medskip\noindent\color{blue!80!black}%create a vertical offset to previous material
-   \refstepcounter{mypoint}\ignorespacesafterend% increment the environment's counter
-   \textbf{\textsc{Definition \themypoint} #1.}% or \textbf, \textit, ...
-   \label{def:\themypoint}
-   }{\par\smallskip}  %          create a vertical offset to following material
-\numberwithin{mypoint}{section}
+\titleformat{\section}
+    {\LARGE\bfseries\color{RAInk}}
+    {\color{RABlue}\thesection}
+    {0.65em}
+    {}
+    [\vspace{0.2em}{\color{RABlue!24}\titlerule}]
+\titlespacing*{\section}{0pt}{0pt}{1.35em}
 
-\newenvironment{example}[1][\!\!]{
-   \medskip\noindent
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Example \themypoint} #1.}
-   \label{ex:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
+\titleformat{\subsection}
+    {\Large\bfseries\color{RASubsection}}
+    {\thesubsection}
+    {0.65em}
+    {}
+\titlespacing*{\subsection}{0pt}{1.35em}{0.55em}
 
-\newenvironment{theorem}[1][\!\!]{
-   \medskip\noindent\color{red!75!white}
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Theorem \themypoint} #1.}
-   \label{th:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
+\setlist[itemize]{leftmargin=1.45em,itemsep=0.12em,topsep=0.2em}
+\setlist[description]{
+    style=nextline,
+    leftmargin=0pt,
+    itemsep=0.45em,
+    topsep=0.25em,
+    font=\normalfont\bfseries\color{RAMutedBlue}
+}
 
-\newenvironment{remark}[1][\!\!]{
-   \medskip\noindent
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Remark \themypoint} #1.}
-   \label{rem:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
 
-\newenvironment{lemma}[1][\!\!]{
-   \medskip\noindent\color{green!65!black}
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Lemma \themypoint} #1.}
-   \label{le:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
+\fancypagestyle{sectionpage}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
 
-\newenvironment{corollary}[1][\!\!]{
-   \medskip\noindent\color{green!65!black}
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Corollary \themypoint} #1.}
-   \label{co:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
-
-\newenvironment{proposition}[1][\!\!]{
-   \medskip\noindent\color{green!65!black}
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Proposition \themypoint} #1.}
-   \label{prop:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
-
-\newenvironment{axiom}[1][\!\!]{
-   \medskip\noindent\color{blue!80!black}
-   \refstepcounter{mypoint}\ignorespacesafterend
-   \textbf{\textsc{Axiom \themypoint} #1.}
-   \label{axiom:\themypoint}
-   }{\par\smallskip}
-\numberwithin{mypoint}{section}
-
-
-\newcommand{\defref}[1]{Definition \ref{#1}}
-\renewcommand{\exref}[1]{Example \ref{#1}}
-\newcommand{\thref}[1]{Theorem \ref{#1}}
-\renewcommand{\remref}[1]{Remark \ref{#1}}
-\newcommand{\leref}[1]{Lemma \ref{#1}}
-\renewcommand{\colref}[1]{Corollary \ref{#1}}
-\renewcommand{\propref}[1]{Proposition \ref{#1}}
-\newcommand{\axiomref}[1]{Axiom \ref{#1}}
-
-
-
+\makeatletter
+\let\ra@pendingmargin\@empty
+\newcommand{\ra@placemargin}{%
+    \ifx\ra@pendingmargin\@empty
+    \else
+        \ra@pendingmargin
+        \global\let\ra@pendingmargin\@empty
+    \fi
+}
+\NewDocumentCommand{\raentry}{m m +m}{%
+    \par\addvspace{0.52em}%
+    \noindent\ra@placemargin{\bfseries\boldmath\color{#1}#2}\par\nobreak
+    \vspace{-0.1em}%
+    \begin{list}{}{\leftmargin=1.2em\rightmargin=0pt\topsep=0pt\parsep=0pt\partopsep=0pt}
+        \item\relax #3
+    \end{list}
+}
+\NewDocumentCommand{\ratheorem}{m +m}{%
+    \par\addvspace{0.72em}%
+    \noindent\ra@placemargin
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        sharp corners,
+        boxrule=0pt,
+        leftrule=1.4pt,
+        colback=RAThmFill,
+        colframe=RATheorem,
+        left=0.7em,
+        right=0.7em,
+        top=0.45em,
+        bottom=0.45em,
+        before skip=0pt,
+        after skip=0pt
+    ]
+    {\bfseries\boldmath\color{RATheorem}#1}\par\nobreak
+    \vspace{0.1em}%
+    \begin{list}{}{\leftmargin=1.1em\rightmargin=0pt\topsep=0pt\parsep=0pt\partopsep=0pt}
+        \item\relax #2
+    \end{list}
+    \end{tcolorbox}
+}
+\NewDocumentCommand{\ramarginnote}{m m +m}{%
+    \gdef\ra@pendingmargin{\marginnote{%
+        \raggedright\footnotesize
+        {\color{#1}\rule{\linewidth}{0.45pt}}\par
+        \vspace{0.22em}%
+        {\bfseries\color{#1}#2}\par
+        \vspace{0.15em}%
+        {\color{RAInk!88}#3}\par
+    }[0pt]}%
+}
+\makeatother
+\NewDocumentCommand{\entry}{m +m}{\raentry{RAEntry}{#1}{#2}}
+\NewDocumentCommand{\dfn}{m +m}{\raentry{RADef}{#1}{#2}}
+\NewDocumentCommand{\thm}{m +m}{\ratheorem{#1}{#2}}
+\NewDocumentCommand{\prop}{m +m}{\raentry{RAProp}{#1}{#2}}
+\NewDocumentCommand{\coro}{m +m}{\raentry{RACoro}{#1}{#2}}
+\NewDocumentCommand{\lemma}{m +m}{\raentry{RALemma}{#1}{#2}}
+\NewDocumentCommand{\aside}{+m}{\ramarginnote{RAMutedBlue}{Comment}{#1}}
+\NewDocumentCommand{\proofsketch}{+m}{\ramarginnote{RATheorem}{Proof sketch}{#1}}
+\NewDocumentCommand{\exampleaside}{+m}{\ramarginnote{RALemma}{Example}{#1}}
+\let\texdef\def
 
 
 \newcommand{\st}{\textrm{ such that }}

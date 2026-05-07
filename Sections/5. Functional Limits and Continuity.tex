@@ -1,70 +1,99 @@
-\begin{description}
-    \item [\i{Functional limit}] Let $f : A \to \R$ and $c \in A'$. The limit $\lim_{x \to c}f(x)$ is $L$ iff
-    \[
-    \forall \epsilon > 0, \exists \delta > 0, \st 0 < \abs{x - c} < \delta \implies \abs{f(x) - L} < \epsilon. 
-    \]
-    \item [\i{Functional limit: topological version}] Let $f: A \to \R$ be a function and $c \in A'$. Then $\lim_{x \to c}f(x) L$ iff
-    \[
-    \forall N_{\epsilon}(L), \exists \mathring{N}_{\delta}(c), \st x \in \mathring{N}_{\delta}(c) \implies f(x) \in N_{\epsilon}(L). 
-    \]
-    \item [\i{Sequential criterion for functional limits}] Given a function $f: A \to \R$ and a limit point $c$ of $A$, the following are equivalent. 
-    \begin{itemize}
-        \item $\lim_{x \to c} f(x) = L$. 
-        \item For all sequences $(x_{n}) \subset A$ satisfying $x_{n} \neq c$ and $(x_{n}) \to c$, we have $f(x_{n}) \to L$. 
-    \end{itemize}
-    \item [\i{Algebraic limit theorem for functional limits}] Let $f$ and $g$ be functions over domain $A \subset \R$ and $c$ a limit point of $A$. Assume $\lim_{x \to c} f(x) = L$ and $\lim_{x \to c} g(x) = M$. Then 
-    \begin{itemize}
-        \item $\lim_{x \to c}kf(x) = kL$, for all $k \in \R$. 
-        \item $\lim_{x \to c} f(x) + g(x) = L + M$. 
-        \item $\lim_{x \to c} f(x)g(x) = LM$.
-        \item $\lim_{x \to c}f(x)/g(x) = L/M$, provided that $M \neq 0$. 
-    \end{itemize}
-    \item [\i{Divergence criterion for functional limits}] If there exists two sequences $(x_{n})$ and $(y_{n})$ in $A$ such that $x_{n} \neq c$ and $y_{n} \neq c$ and 
-    \[
-    \lim x_{n} = \lim y_{n} = c \textrm{ but } \lim f(x_{n}) \neq \lim f(y_{n}),
-    \]
-    Then we say that $\lim_{x \to c}f(x)$ does not exist. 
-    \item [\i{Infinite limits}] We write  $\lim_{x \to c} f(x) = \infty$ iff
-    \[
-    \forall M > 0, \exists \delta > 0, \st 0 < \abs{x - c} < \delta \implies f(x) > M. 
-    \]
-    \item [\i{One-sided limits}] The limits $\lim_{x \to c^{-}}f(x)$ and $\lim_{x \to c^{+}}f(x)$ are left-hand and right-hand limits. They each represent the case where $0 < c - x < \delta$ and $0 < x - c < \delta$, respectively. 
-    \item [\i{One-sided limits and two-sided limits}] The limit at one point exists iff both of the one-sided limits exist and are equal to each other. That is, 
-    \[
-    \lim_{x \to c}f(x) = L \iff \lim_{x \to c^{-}} f(x) = \lim_{x \to c^{+}}f(x) = L. 
-    \]
-    \item [\i{Squeeze theorem}] Let $f, g$, and $h$ be functions over $A$ such that $f(x) \leq g(x) \leq h(x)$ for all $x \in A$. If $\lim_{x \to c}f(x) = \lim_{x \to c}h(x) = L$, then $\lim_{x\to c}g(x) = L$ as well. 
-    \item [\i{Continuity}] A function $f: A \to \R$ is continuous at a point $c \in A$ iff 
-    \[
-    \forall \epsilon > 0, \exists \delta \st \abs{x - c} < \delta \implies \abs{f(x) - f(c)} < \epsilon. 
-    \]
-    \item [\i{Characterizations of Continuity}] For any function $f: A \to \R$, the following statements are equivalent: 
-    \begin{itemize}
-        \item $f$ is continuous at $x = c$. 
-        \item $\forall \epsilon > 0, \exists \delta \st \abs{x - c} < \delta \implies \abs{f(x) - f(c)} < \epsilon$. 
-        \item $\forall N_{\epsilon}(f(c)), \exists N_{\delta}(c) \st x \in N_{\delta}(c) \implies f(x) \in N_{\epsilon}(f(c))$. 
-        \item If $(x_{n}) \subset A$ and $(x_{n}) \to c$, then $f(x_{n}) \to f(c)$. 
-    \end{itemize}
-    If $c \in A'$, then the following is also equivalent to the above
-    \begin{itemize}
-        \item $\lim_{x \to c}f(x) = f(c)$. 
-    \end{itemize}
-    \item [\i{Criterion for Discontinuity}] Let $f: A \to \R$ be a function and $c \in A'$. If there exists a sequence $(x_{n}) \subset A$ and $(x_{n}) \to c$ but $f(x_{n}) \not\to f(c)$, then $f$ is discontinuous at $c$.  
-    \item [\i{Algebraic Continuity Theorem}] Let $f$ and $g$ be functions over domain $A \subset \R$ and are continuous at point $c \in A$. Then the following are also continuous at $c$
-    \begin{itemize}
-        \item $kf(x)$ for all $k \in \R$. 
-        \item $f(x) + g(x)$. 
-        \item $f(x)g(x)$. 
-        \item $f(x)/g(x)$ provided that $g(c) \neq 0$. 
-    \end{itemize}
-    \item [\i{Continuity of rational functions}] All rational functions are continuous at where they are defined. This is due to the Algebraic Continuity Theorem. 
-    \item [\i{Composition of Continuous Functions}] Let $f: A \to \R$ and $g: B \to \R$ be functions such that $f(A) \subset B$. If $f$ is continuous at $c \in A$ and $g$ is continuous at $f(c) \in B$, then $g \circ f$ is also continuous at $c$. 
-    \item [\i{Preservation of Compact Sets over Continuous Functions}] Let $f:A \to \R$ be continuous and $K \subset A$ a compact set. Then $f(K)$ is also compact. 
-    \item [\i{Extreme Value Theorem}] If $f: K \to \R$ is continuous over a compact set $K \subset \R$, then $f$ attains a maximum and minimum value over $K$. 
-    \item [\i{Uniform Continuity}] A function $f: A \to \R$ is uniformly continuous on $A$ iff 
-    \[
-    \forall \epsilon > 0, \exists \delta > 0, \st \forall x, y \in A, \abs{x-y}<\delta \implies \abs{f(x) - f(y)} < \epsilon. 
-    \]
-    \item [\i{Sequential Criterion for Absence of Uniform Continuity}] A function $f: A \to \R$ fails to be uniformly continuous iff $\exists \epsilon_{0} > 0$ and  $(x_{n}), (y_{n}) \subset A \st \abs{x_{n} - y_{n}} \to 0$ but $\abs{f(x_{0}) - f(y_{0})} \geq \epsilon_{0}$. 
-    \item [\i{Uniform Continuity on Compact Sets}] A function that is continuous on a compact set $K$ is uniformly continuous on K. 
-\end{description}
+\subsection{Functional Limits}
+
+\dfn{\i{Functional limit}}{Let $f : A \to \R$ and $c \in A'$. The limit $\lim_{x \to c}f(x)$ is $L$ iff
+\[
+\forall \epsilon > 0, \exists \delta > 0, \st 0 < \abs{x - c} < \delta \implies \abs{f(x) - L} < \epsilon.
+\]}
+
+\dfn{\i{Functional limit: topological version}}{Let $f: A \to \R$ be a function and $c \in A'$. Then $\lim_{x \to c}f(x)=L$ iff
+\[
+\forall N_{\epsilon}(L), \exists \mathring{N}_{\delta}(c), \st x \in \mathring{N}_{\delta}(c) \implies f(x) \in N_{\epsilon}(L).
+\]}
+
+\proofsketch{If the $\epsilon$-$\delta$ condition fails, choose a sequence $x_n\to c$ whose images stay away from $L$.}
+\thm{\i{Sequential criterion for functional limits}}{Given a function $f: A \to \R$ and a limit point $c$ of $A$, the following are equivalent.
+\begin{itemize}
+    \item $\lim_{x \to c} f(x) = L$.
+    \item For all sequences $(x_{n}) \subset A$ satisfying $x_{n} \neq c$ and $(x_{n}) \to c$, we have $f(x_{n}) \to L$.
+\end{itemize}}
+
+\thm{\i{Algebraic limit theorem for functional limits}}{Let $f$ and $g$ be functions over domain $A \subset \R$ and $c$ a limit point of $A$. Assume $\lim_{x \to c} f(x) = L$ and $\lim_{x \to c} g(x) = M$. Then
+\begin{itemize}
+    \item $\lim_{x \to c}kf(x) = kL$, for all $k \in \R$.
+    \item $\lim_{x \to c} f(x) + g(x) = L + M$.
+    \item $\lim_{x \to c} f(x)g(x) = LM$.
+    \item $\lim_{x \to c}f(x)/g(x) = L/M$, provided that $M \neq 0$.
+\end{itemize}}
+
+\exampleaside{For $f(x)=\sin(1/x)$ at $0$, choose sequences hitting peaks and zeros.}
+\prop{\i{Divergence criterion for functional limits}}{If there exists two sequences $(x_{n})$ and $(y_{n})$ in $A$ such that $x_{n} \neq c$ and $y_{n} \neq c$ and
+\[
+\lim x_{n} = \lim y_{n} = c \textrm{ but } \lim f(x_{n}) \neq \lim f(y_{n}),
+\]
+Then we say that $\lim_{x \to c}f(x)$ does not exist.}
+
+\dfn{\i{Infinite limits}}{We write  $\lim_{x \to c} f(x) = \infty$ iff
+\[
+\forall M > 0, \exists \delta > 0, \st 0 < \abs{x - c} < \delta \implies f(x) > M.
+\]}
+
+\dfn{\i{One-sided limits}}{The limits $\lim_{x \to c^{-}}f(x)$ and $\lim_{x \to c^{+}}f(x)$ are left-hand and right-hand limits. They correspond to approaching $c$ from the left and right, respectively.}
+
+\prop{\i{One-sided limits and two-sided limits}}{The limit at one point exists iff both of the one-sided limits exist and are equal to each other. That is,
+\[
+\lim_{x \to c}f(x) = L \iff \lim_{x \to c^{-}} f(x) = \lim_{x \to c^{+}}f(x) = L.
+\]}
+
+\proofsketch{After $f$ and $h$ are within $\epsilon$ of $L$, the inequality traps $g$ in the same window.}
+\thm{\i{Squeeze theorem}}{Let $f, g$, and $h$ be functions over $A$ such that $f(x) \leq g(x) \leq h(x)$ for all $x \in A$. If $\lim_{x \to c}f(x) = \lim_{x \to c}h(x) = L$, then $\lim_{x\to c}g(x) = L$ as well.}
+
+\subsection{Continuity}
+
+\dfn{\i{Continuity}}{A function $f: A \to \R$ is continuous at a point $c \in A$ iff
+\[
+\forall \epsilon > 0, \exists \delta \st \abs{x - c} < \delta \implies \abs{f(x) - f(c)} < \epsilon.
+\]}
+
+\thm{\i{Characterizations of Continuity}}{For any function $f: A \to \R$, the following statements are equivalent:
+\begin{itemize}
+    \item $f$ is continuous at $x = c$.
+    \item $\forall \epsilon > 0, \exists \delta \st \abs{x - c} < \delta \implies \abs{f(x) - f(c)} < \epsilon$.
+    \item $\forall N_{\epsilon}(f(c)), \exists N_{\delta}(c) \st x \in N_{\delta}(c) \implies f(x) \in N_{\epsilon}(f(c))$.
+    \item If $(x_{n}) \subset A$ and $(x_{n}) \to c$, then $f(x_{n}) \to f(c)$.
+\end{itemize}
+If $c \in A'$, then the following is also equivalent to the above
+\begin{itemize}
+    \item $\lim_{x \to c}f(x) = f(c)$.
+\end{itemize}}
+
+\prop{\i{Criterion for Discontinuity}}{Let $f: A \to \R$ be a function and $c \in A'$. If there exists a sequence $(x_{n}) \subset A$ and $(x_{n}) \to c$ but $f(x_{n}) \not\to f(c)$, then $f$ is discontinuous at $c$.}
+
+\thm{\i{Algebraic Continuity Theorem}}{Let $f$ and $g$ be functions over domain $A \subset \R$ and are continuous at point $c \in A$. Then the following are also continuous at $c$
+\begin{itemize}
+    \item $kf(x)$ for all $k \in \R$.
+    \item $f(x) + g(x)$.
+    \item $f(x)g(x)$.
+    \item $f(x)/g(x)$ provided that $g(c) \neq 0$.
+\end{itemize}}
+
+\prop{\i{Continuity of rational functions}}{All rational functions are continuous at where they are defined. This is due to the Algebraic Continuity Theorem.}
+
+\proofsketch{First force $f(x)$ close to $f(c)$, then use continuity of $g$ at $f(c)$.}
+\thm{\i{Composition of Continuous Functions}}{Let $f: A \to \R$ and $g: B \to \R$ be functions such that $f(A) \subset B$. If $f$ is continuous at $c \in A$ and $g$ is continuous at $f(c) \in B$, then $g \circ f$ is also continuous at $c$.}
+
+\subsection{Compactness and Uniform Continuity}
+
+\thm{\i{Preservation of Compact Sets over Continuous Functions}}{Let $f:A \to \R$ be continuous and $K \subset A$ a compact set. Then $f(K)$ is also compact.}
+
+\proofsketch{The image $f(K)$ is compact, hence closed and bounded. Its supremum and infimum are therefore contained in $f(K)$.}
+\thm{\i{Extreme Value Theorem}}{If $f: K \to \R$ is continuous over a compact set $K \subset \R$, then $f$ attains a maximum and minimum value over $K$.}
+
+\dfn{\i{Uniform Continuity}}{A function $f: A \to \R$ is uniformly continuous on $A$ iff
+\[
+\forall \epsilon > 0, \exists \delta > 0, \st \forall x, y \in A, \abs{x-y}<\delta \implies \abs{f(x) - f(y)} < \epsilon.
+\]}
+
+\thm{\i{Sequential Criterion for Absence of Uniform Continuity}}{A function $f: A \to \R$ fails to be uniformly continuous iff $\exists \epsilon_{0} > 0$ and  $(x_{n}), (y_{n}) \subset A \st \abs{x_{n} - y_{n}} \to 0$ but $\abs{f(x_{n}) - f(y_{n})} \geq \epsilon_{0}$.}
+
+\proofsketch{If uniform continuity fails, use compactness to extract convergent subsequences from the bad pairs and contradict continuity.}
+\thm{\i{Uniform Continuity on Compact Sets}}{A function that is continuous on a compact set $K$ is uniformly continuous on K.}

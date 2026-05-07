@@ -1,102 +1,120 @@
+\subsection{Series and Summation}
 
-\begin{description}
-    \item [Finite series] Let $(a_{i})_{i=m}^{n}$ be a finite sequence. Then we define 
-    \begin{align*}
-        \sum_{i = m}^{n}a_{i} &= 0, n < m. \\
-        \sum_{i = m}^{n + 1} a_{i} &= \left(\sum_{i = m}^{n}a_{i}\right) + a_{n+1}. 
-    \end{align*}
-    \item [\i{Basic properties of finite series}] Let $m \leq n$ be integers.
-    \begin{itemize}
-        \item Let $p$ be an integer such that $m \leq n < p$. 
-        \[
-        \sum_{i=m}^{n}a_{i} + \sum_{i=n+1}^{p}a_{i} = \sum_{i=m}^{p}a_{i}. 
-        \]
-        \item Let $k \in \Z$.
-        \[
-        \sum_{i=m}^{n}a_{i} = \sum_{j=m-k}^{n-k}a_{j+k}.
-        \]
-        \item Linearity 1
-        \[
-        \sum_{i=m}^{n}\left(a_{i} + b_{i}\right) = \left(\sum_{i=m}^{n}a_{i}\right) + \left(\sum_{i=m}^{n}b_{i}\right). 
-        \]
-        \item Linearity 2
-        \[
-        \sum_{i=m}^{n}ca_{i} = c\sum_{i=m}^{n}a_{i}. 
-        \]
-        \item Triangle inequality
-        \[
-        \abs{\sum_{i=m}^{n}a_{i}} \leq \sum_{i=m}^{n}\abs{a_{i}}. 
-        \]
-        \item Comparison test. Let $a_{i} \leq b_{i}$ for all $m \leq i \leq n$. 
-        \[
-        \sum_{i=m}^{n}a_{i} \leq \sum_{i=m}^{n}b_{i}. 
-        \]
-    \end{itemize}
-    \item [\i{Summation over finite sets}] Let $X$ be a set with cardinality $n$ and $f: X \to \R$. Select a bijection $g:\{i \in \N : 1 \leq i \leq n\} \to X$. Then we define
+\dfn{Finite series}{Let $(a_{i})_{i=m}^{n}$ be a finite sequence. Then we define
+\begin{align*}
+    \sum_{i = m}^{n}a_{i} &= 0, n < m, \\
+    \sum_{i = m}^{n + 1} a_{i} &= \left(\sum_{i = m}^{n}a_{i}\right) + a_{n+1}.
+\end{align*}}
+
+\dfn{\i{Summation over finite sets}}{Let $X$ be a set with cardinality $n$ and $f: X \to \R$. Select a bijection $g:\{i \in \N : 1 \leq i \leq n\} \to X$. Then we define
+\[
+\sum_{x \in X}f(x) = \sum_{i=m}^{n}f(g(i)).
+\]}
+
+\dfn{\i{Infinite series}}{An infinite series is an expression of the form $\sum_{i=m}^{\infty}a_{i}$. We define the sequence of a partial sum $s_{n} = \sum_{i=m}^{n}a_{i}$. The original series converges to the limit $L$ iff $\lim s_{n} = L$.}
+
+\dfn{\i{Absolute convergence}}{A series $\sum_{n=0}^{\infty}a_{n}$ absolutely converges iff $\sum_{n=0}^{\infty}\abs{a_{n}}$ also converges. A series converges but does not converge absolutely is called conditionally convergent.}
+
+\dfn{\i{Rearrangement of series}}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series. Another series $\sum_{n=1}^{\infty}b_{n}$ is the rearrangement of the original series iff there exists a function $f: \N \to \N$ such that $b_{f(n)} = a_{n}$ for all $n \in \N$. If a series converges absolutely, then its rearrangement also converges to the same limit.}
+
+\subsection{Series Algebra and Standard Examples}
+
+\prop{\i{Basic properties of finite series}}{Let $m \leq n$ be integers.
+\begin{itemize}
+    \item Let $p$ be an integer such that $m \leq n < p$.
     \[
-    \sum_{x \in X}f(x) = \sum_{i=m}^{n}f(g(i)). 
+    \sum_{i=m}^{n}a_{i} + \sum_{i=n+1}^{p}a_{i} = \sum_{i=m}^{p}a_{i}.
     \]
-    \item [\i{Infinite series}] An infinite series is an expression of the form $\sum_{i=m}^{\infty}a_{i}$. We define the sequence of a partial sum $s_{n} = \sum_{i=m}^{n}a_{i}$. The original series converges to the limit $L$ iff $\lim s_{n} = L$. 
-    \item [\i{Absolute convergence}] A series $\sum_{n=0}^{\infty}a_{n}$ absolutely converges iff $\sum_{n=0}^{\infty}\abs{a_{n}}$ also converges. A series converges but does not converge absolutely is called conditionally convergent. 
-    \item [\i{Rearrangement of series}] Let $\sum_{n=1}^{\infty}a_{n}$ be a series. Another series $\sum_{n=1}^{\infty}b_{n}$ is the rearrangement of the original series iff there exists a function $f: \N \to \N$ such that $b_{f(n)} = a_{n}$ for all $n \in \N$. If a series converges absolutely, then its rearrangement also converges to the same limit. 
-    \item [\i{Special series}] Below are some special series
-    \begin{itemize}
-        \item Geometric series
-        \[
-        \sum_{n=1}^{\infty}ar^{n-1} = 
-        \begin{cases}
-            \frac{a}{1-r} & \abs{r} < 1 \\
-            \infty & \textrm{otherwise}
-        \end{cases}
-        \]
-        \item $p$-series
-        \[
-        \sum_{n=1}^{\infty}\frac{1}{n^{p}} 
-        \begin{cases}
-            \textrm{converges} & p > 1 \\
-            \textrm{diverges} & p \leq 1
-        \end{cases}
-        \]
-    \end{itemize}
-    \item [\i{Series tests}] Below we present some tests for series of convergence. 
-    \begin{description}
-        \item [\i{Absolute convergence test}] If a series $\sum_{n=0}^{\infty}a_{n}$ converges absolutely, then it also converges conditionally. Moreover, we have the triangle inequality
-        \[
-        \abs{\sum_{n=0}^{\infty}a_{n}} \leq \sum_{n=0}^{\infty}\abs{a_{n}}. 
-        \]
-        \item [\i{Alternating series test}] Let $(a_{n})$ be a positive nonincreasing sequence. Then the alternating series $\sum_{n=1}^{\infty}(-1)^{n+1}a_{n}$ converges. 
-        \item [\i{Cauchy condensation test}] Suppose $a_{n}$ is positive and decreasing. Then
-        \[
-        \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \sum_{n=0}^{\infty}2^{n}a_{2^{n}} \textrm{ converges}. 
-        \]
-        \item [\i{Cauchy Criterion for series}] 
-        \[
-        \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \forall \epsilon > 0, \exists N \geq m \st \abs{\sum_{n=p}^{q}a_{n}} < \epsilon, \forall p,q > N. 
-        \]
-        \item [\i{Comparison test for series}] Let $(a_{n})$ and $(b_{n})$ be sequences such that $0 \leq a_{n} \leq b_{n}$. Then we have 
-        \begin{itemize}
-            \item $\sum_{n=1}^{\infty}b_{n}$ converges $\implies \sum_{n=1}^{\infty}a_{n}$ converges. 
-            \item $\sum_{n=1}^{\infty}a_{n}$ diverges $\implies \sum_{n=1}^{\infty}b_{n}$ diverges. 
-        \end{itemize}
-        \item [\i{Integral test}] Suppose $f$ is a monotonically decreasing function over the interval $[N,\infty)$ Then  
-        \[
-        \sum_{n=N}^{\infty}f(n) \textrm{ converges} \iff \int^{\infty}_{N}\! f(x) \, dx \textrm{ converges}. \footnote{Note that we have not yet defined what an integral is. }
-        \]
-        \item [\i{Ratio test}] Let $\sum_{n=1}^{\infty}a_{n}$ be a series of nonzero numbers. Then we have
-        \begin{itemize}
-            \item $\limsup \abs{\frac{a_{n+1}}{a_{n}}} < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely. 
-            \item $\liminf \abs{\frac{a_{n+1}}{a_{n}}} > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges. 
-            \item $L = 1 \implies$ the test is inconclusive. 
-        \end{itemize}
-        \item [\i{Root test}] Let $L = \limsup_{n \to \infty}\abs{a_{n}}^{1/n}$. Then we have
-        \begin{itemize}
-            \item $L < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely. 
-            \item $L > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges.
-            \item $L = 1 \implies$ the test is inconclusive. 
-        \end{itemize}
-        \item [\i{Zero test}] 
-        \[
-        \sum_{n=0}^{\infty}a_{n} \textrm{ converges} \implies \lim a_{n} = 0.
-        \]
-    \end{description}
-\end{description}
+    \item Let $k \in \Z$.
+    \[
+    \sum_{i=m}^{n}a_{i} = \sum_{j=m-k}^{n-k}a_{j+k}.
+    \]
+    \item Linearity 1
+    \[
+    \sum_{i=m}^{n}\left(a_{i} + b_{i}\right) = \left(\sum_{i=m}^{n}a_{i}\right) + \left(\sum_{i=m}^{n}b_{i}\right).
+    \]
+    \item Linearity 2
+    \[
+    \sum_{i=m}^{n}ca_{i} = c\sum_{i=m}^{n}a_{i}.
+    \]
+    \item Triangle inequality
+    \[
+    \abs{\sum_{i=m}^{n}a_{i}} \leq \sum_{i=m}^{n}\abs{a_{i}}.
+    \]
+    \item Comparison test. Let $a_{i} \leq b_{i}$ for all $m \leq i \leq n$.
+    \[
+    \sum_{i=m}^{n}a_{i} \leq \sum_{i=m}^{n}b_{i}.
+    \]
+\end{itemize}}
+
+\exampleaside{Geometric and $p$-series are the comparison targets you reach for before trying a heavier test.}
+\entry{\i{Special series}}{Below are some special series.
+\begin{itemize}
+    \item Geometric series
+    \[
+    \sum_{n=1}^{\infty}ar^{n-1} =
+    \begin{cases}
+        \frac{a}{1-r} & \abs{r} < 1 \\
+        \infty & \textrm{otherwise}
+    \end{cases}
+    \]
+    \item $p$-series
+    \[
+    \sum_{n=1}^{\infty}\frac{1}{n^{p}}
+    \begin{cases}
+        \textrm{converges} & p > 1 \\
+        \textrm{diverges} & p \leq 1
+    \end{cases}
+    \]
+\end{itemize}}
+
+\subsection{Convergence Tests}
+
+\proofsketch{Use the Cauchy criterion on $\sum |a_n|$, then bound tails of $\sum a_n$ by tails of $\sum |a_n|$.}
+\prop{\i{Absolute convergence test}}{If a series $\sum_{n=0}^{\infty}a_{n}$ converges absolutely, then it also converges conditionally. Moreover, we have the triangle inequality
+\[
+\abs{\sum_{n=0}^{\infty}a_{n}} \leq \sum_{n=0}^{\infty}\abs{a_{n}}.
+\]}
+
+\prop{\i{Alternating series test}}{If $(a_{n})$ is positive and non-increasing, then $\sum_{n=1}^{\infty}(-1)^{n+1}a_{n}$ converges.}
+
+\prop{\i{Cauchy condensation test}}{Suppose $a_{n}$ is positive and decreasing. Then
+\[
+\sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \sum_{n=0}^{\infty}2^{n}a_{2^{n}} \textrm{ converges}.
+\]}
+
+\prop{\i{Cauchy Criterion for series}}{A series converges iff
+\[
+\sum_{n=0}^{\infty}a_{n} \textrm{ converges} \iff \forall \epsilon > 0, \exists N \geq m \st \abs{\sum_{n=p}^{q}a_{n}} < \epsilon, \forall p,q > N.
+\]}
+
+\prop{\i{Comparison test for series}}{Let $(a_{n})$ and $(b_{n})$ be sequences such that $0 \leq a_{n} \leq b_{n}$. Then we have
+\begin{itemize}
+    \item $\sum_{n=1}^{\infty}b_{n}$ converges $\implies \sum_{n=1}^{\infty}a_{n}$ converges.
+    \item $\sum_{n=1}^{\infty}a_{n}$ diverges $\implies \sum_{n=1}^{\infty}b_{n}$ diverges.
+\end{itemize}}
+
+\prop{\i{Integral test}}{Suppose $f$ is a monotonically decreasing function over the interval $[N,\infty)$. Then
+\[
+\sum_{n=N}^{\infty}f(n) \textrm{ converges} \iff \int^{\infty}_{N}\! f(x) \, dx \textrm{ converges}. \footnote{Note that we have not yet defined what an integral is.}
+\]}
+
+\prop{\i{Ratio test}}{Let $\sum_{n=1}^{\infty}a_{n}$ be a series of nonzero numbers. Then we have
+\begin{itemize}
+    \item $\limsup \abs{\frac{a_{n+1}}{a_{n}}} < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely.
+    \item $\liminf \abs{\frac{a_{n+1}}{a_{n}}} > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges.
+    \item $L = 1 \implies$ the test is inconclusive.
+\end{itemize}}
+
+\prop{\i{Root test}}{Let $L = \limsup_{n \to \infty}\abs{a_{n}}^{1/n}$. Then we have
+\begin{itemize}
+    \item $L < 1 \implies \sum_{n=1}^{\infty}a_{n}$ converges absolutely.
+    \item $L > 1 \implies \sum_{n=1}^{\infty}a_{n}$ diverges.
+    \item $L = 1 \implies$ the test is inconclusive.
+\end{itemize}}
+
+\aside{This proves divergence only. If $a_n\to0$, the series may still diverge.}
+\prop{\i{Zero test}}{Every convergent series has terms tending to zero:
+\[
+\sum_{n=0}^{\infty}a_{n} \textrm{ converges} \implies \lim a_{n} = 0.
+\]}

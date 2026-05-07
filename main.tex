@@ -9,7 +9,7 @@
 
 
 \setlength{\headheight}{35pt}
-\setlist{noitemsep}
+\setlist{itemsep=0.12em, topsep=0.2em}
 \setlength\intextsep{0pt}
 
 \title{Notes on Real Analysis}
@@ -17,30 +17,55 @@
 \date{December 2022}
 
 \begin{document}
+\hypersetup{pageanchor=false}
 
-\maketitle
+\begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{0.24\textheight}
+    {\color{RABlue}\rule{0.18\textwidth}{0.8pt}}\par
+    \vspace{1.1em}
+    {\Huge\bfseries Notes on Real Analysis\par}
+    \vspace{0.8em}
+    {\Large Haoran Wei\par}
+    \vspace{0.35em}
+    {\large Northeastern University\par}
+    \vfill
+    {\large December 2022\par}
+\end{titlepage}
 
+\pagenumbering{roman}
+\thispagestyle{empty}
 \tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
 
 \section{The Basics}
+\thispagestyle{sectionpage}
 \import{Sections/.}{1. The Basics}
+\clearpage
 
 \section{Sequences}
+\thispagestyle{sectionpage}
 \import{Sections/.}{2. Sequences}
+\clearpage
 
 \section{Series}
+\thispagestyle{sectionpage}
 \import{Sections/.}{3. Series}
+\clearpage
 
 \section{Basic Topology}
+\thispagestyle{sectionpage}
 \import{Sections/.}{4. Basic Topology}
+\clearpage
 
 \section{Functional Limits and Continuity}
+\thispagestyle{sectionpage}
 \import{Sections/.}{5. Functional Limits and Continuity}
+\clearpage
 
-
-
-
-
-
+\thispagestyle{sectionpage}
 \printindex
 \end{document}
