@@ -1,0 +1,46 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{MyPreambles}
+\usepackage{import}
+\usepackage{hyperref}
+\usepackage{imakeidx}
+
+\makeindex[title=Concept Index, options=-s MyStyle.ist, intoc]
+
+
+\setlength{\headheight}{35pt}
+\setlist{noitemsep}
+\setlength\intextsep{0pt}
+
+\title{Notes on Real Analysis}
+\author{William Wei}
+\date{December 2022}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\section{The Basics}
+\import{Sections/.}{1. The Basics}
+
+\section{Sequences}
+\import{Sections/.}{2. Sequences}
+
+\section{Series}
+\import{Sections/.}{3. Series}
+
+\section{Basic Topology}
+\import{Sections/.}{4. Basic Topology}
+
+\section{Functional Limits and Continuity}
+\import{Sections/.}{5. Functional Limits and Continuity}
+
+
+
+
+
+
+\printindex
+\end{document}

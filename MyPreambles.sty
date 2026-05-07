@@ -1,0 +1,168 @@
+\ProvidesPackage{MyPreambles}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc} %idk, and idc
+\usepackage[margin=1in]{geometry} 
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{mathtools}
+\usepackage{commath}
+\usepackage{amsthm}
+\usepackage{sidecap} %captions on the side
+\usepackage{import}
+\usepackage{siunitx}
+\usepackage{mfirstuc} %capitalizing the first letter
+
+
+\usetikzlibrary{arrows}
+\pgfplotsset{compat=1.18}
+
+
+%header and footer
+\usepackage{fancyhdr}
+\fancyhf{}
+\pagestyle{fancy}
+\fancyhead[R]{\thepage}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyfoot{}
+
+
+%Others
+
+\usepackage{wrapfig} %to warp your fig
+
+\usepackage{amsmath} %special math stuff
+
+\usepackage{subcaption} %parallel pictures 
+
+\usepackage{amsthm,amssymb} %other special stuff
+
+\usepackage{multicol} %multiple columns
+
+\usepackage{enumitem} %special labels
+
+\usepackage{graphicx} %insert picture
+
+\usepackage{dirtytalk} %quotation marks
+
+\newcommand*{\Rom}[1]{\MakeUppercase{\expandafter \romannumeral #1}} 
+
+\newcommand*{\rom}[1]{\expandafter \romannumeral #1}
+
+\usepackage[bookmarks=true]{hyperref} 
+\usepackage{bookmark} %bookmark and content in pdf
+
+
+
+\newcounter{mypoint}
+
+\newenvironment{definition}[1][\!\!]{%      define a custom environment
+   \medskip\noindent\color{blue!80!black}%create a vertical offset to previous material
+   \refstepcounter{mypoint}\ignorespacesafterend% increment the environment's counter
+   \textbf{\textsc{Definition \themypoint} #1.}% or \textbf, \textit, ...
+   \label{def:\themypoint}
+   }{\par\smallskip}  %          create a vertical offset to following material
+\numberwithin{mypoint}{section}
+
+\newenvironment{example}[1][\!\!]{
+   \medskip\noindent
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Example \themypoint} #1.}
+   \label{ex:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{theorem}[1][\!\!]{
+   \medskip\noindent\color{red!75!white}
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Theorem \themypoint} #1.}
+   \label{th:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{remark}[1][\!\!]{
+   \medskip\noindent
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Remark \themypoint} #1.}
+   \label{rem:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{lemma}[1][\!\!]{
+   \medskip\noindent\color{green!65!black}
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Lemma \themypoint} #1.}
+   \label{le:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{corollary}[1][\!\!]{
+   \medskip\noindent\color{green!65!black}
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Corollary \themypoint} #1.}
+   \label{co:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{proposition}[1][\!\!]{
+   \medskip\noindent\color{green!65!black}
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Proposition \themypoint} #1.}
+   \label{prop:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+\newenvironment{axiom}[1][\!\!]{
+   \medskip\noindent\color{blue!80!black}
+   \refstepcounter{mypoint}\ignorespacesafterend
+   \textbf{\textsc{Axiom \themypoint} #1.}
+   \label{axiom:\themypoint}
+   }{\par\smallskip}
+\numberwithin{mypoint}{section}
+
+
+\newcommand{\defref}[1]{Definition \ref{#1}}
+\renewcommand{\exref}[1]{Example \ref{#1}}
+\newcommand{\thref}[1]{Theorem \ref{#1}}
+\renewcommand{\remref}[1]{Remark \ref{#1}}
+\newcommand{\leref}[1]{Lemma \ref{#1}}
+\renewcommand{\colref}[1]{Corollary \ref{#1}}
+\renewcommand{\propref}[1]{Proposition \ref{#1}}
+\newcommand{\axiomref}[1]{Axiom \ref{#1}}
+
+
+
+
+
+\newcommand{\st}{\textrm{ such that }}
+
+\renewcommand{\i}[1]{\index{#1}#1}
+
+\newcommand{\term}[1]{\index{\capitalisewords{#1}}\textbf{#1}}
+
+
+% Special sets
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\H}{\mathbb{H}}
+\renewcommand{\complement}{^{{c}}}
+
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\sym}{Sym}
+
+
+\newcommand{\interior}[1]{{#1}^{\circ}}
+
+
+\newcommand{\Mod}[1]{\! \! \! \mod #1}
